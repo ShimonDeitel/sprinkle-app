@@ -93,7 +93,15 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $showPaywall) { PaywallView() }
-        .onAppear { NotificationService.requestAuthorization() }
+        .onAppear {
+            #if DEBUG
+            if ProcessInfo.processInfo.environment["SPRINKLE_SEED_SCREENSHOTS"] != "1" {
+                NotificationService.requestAuthorization()
+            }
+            #else
+            NotificationService.requestAuthorization()
+            #endif
+        }
     }
 }
 

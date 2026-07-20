@@ -37,7 +37,27 @@ final class AppModel: ObservableObject {
             _selectedKidID = Published(initialValue: nil)
         }
         _remindersEnabled = Published(initialValue: d.object(forKey: Keys.remindersEnabled) == nil ? true : d.bool(forKey: Keys.remindersEnabled))
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SPRINKLE_SEED_SCREENSHOTS"] == "1" {
+            seedScreenshotData()
+        }
+        #endif
     }
+
+    #if DEBUG
+    private func seedScreenshotData() {
+        guard kids().isEmpty else { return }
+        let kid = addKid(name: "Ellie", colorIndex: 0)
+        let now = Date()
+        let records = [
+            ToothRecord(kidID: kid.id, tooth: .upperLeftCentralIncisor, dateLost: now.addingTimeInterval(-40 * 86400), amount: 5.0),
+            ToothRecord(kidID: kid.id, tooth: .upperRightCentralIncisor, dateLost: now.addingTimeInterval(-20 * 86400), amount: 5.0),
+            ToothRecord(kidID: kid.id, tooth: .lowerLeftCentralIncisor, dateLost: now.addingTimeInterval(-2 * 86400), amount: 6.0),
+        ]
+        for r in records { container.mainContext.insert(r) }
+        try? container.mainContext.save()
+    }
+    #endif
 
     static func makeContainer() -> ModelContainer {
         let schema = Schema([Kid.self, ToothRecord.self])
