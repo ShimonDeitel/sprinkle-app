@@ -1,0 +1,26 @@
+Sprinkle is the simple way parents keep track of the tooth fairy.
+
+Every time a tooth comes out, log it in seconds: pick which tooth from a
+simple mouth diagram, add the date, snap an optional photo of the tooth or
+the gap, and Sprinkle suggests a reasonable amount for what the tooth fairy
+typically leaves. It even schedules a gentle reminder for that evening so
+the visit never gets forgotten at bedtime.
+
+After you log a tooth, enjoy a genuinely delightful little animation — a
+sparkling fairy flies in and the tooth flips over into a gold coin. Show it
+to your kid the next morning as "the reveal," or just enjoy it yourself.
+
+FREE
+- One kid profile
+- Full tooth log: date, tooth, optional photo, amount, notes
+- Going-rate benchmark suggestion
+- Evening tooth-fairy reminder
+- The fairy-reveal animation
+
+SPRINKLE PRO (monthly subscription)
+- Unlimited kid profiles
+- The smile-map timeline — every tooth lost, over the years, in one view
+- Per-kid payout history and running total
+
+Sprinkle works completely offline. Nothing you log ever leaves your
+device — no account, no cloud sync, no ads, no tracking.

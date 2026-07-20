@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprinkle — Tooth Fairy Tracker</title>
+<meta name="description" content="Log every lost tooth, get a fair going-rate suggestion, and never forget the tooth-fairy visit again.">
+<style>
+  :root{
+    --sky-top:#2B1F5C; --sky-deep:#171233;
+    --moon:#A594F5; --moon-dim:#8C7BE6;
+    --coin:#F2B94C; --coin-deep:#B9832C; --sparkle:#FFF7E4;
+    --ink:#F1EEFF; --ink-muted:#B7AEDD;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;overflow-x:hidden;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(180deg,var(--sky-top),var(--sky-deep) 55%,#0d0b1c);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  a{color:var(--moon);}
+  .stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, white, transparent),
+      radial-gradient(1.5px 1.5px at 80% 10%, white, transparent),
+      radial-gradient(1px 1px at 60% 40%, white, transparent),
+      radial-gradient(1.5px 1.5px at 30% 65%, white, transparent),
+      radial-gradient(1px 1px at 90% 75%, white, transparent),
+      radial-gradient(1.5px 1.5px at 15% 85%, white, transparent),
+      radial-gradient(1px 1px at 45% 15%, white, transparent),
+      radial-gradient(1.5px 1.5px at 70% 55%, white, transparent);
+    background-repeat:no-repeat;
+    opacity:0.6;
+    animation:twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:0.35;} to{opacity:0.75;} }
+
+  header{
+    position:relative; z-index:1;
+    max-width:920px; margin:0 auto; padding:64px 24px 24px;
+    text-align:center;
+  }
+  .stage{
+    position:relative; height:220px; max-width:520px; margin:0 auto 12px;
+  }
+  .fairy{
+    position:absolute; width:26px; height:16px; top:50%; left:-40px;
+    animation:fly 3.2s ease-in-out infinite;
+  }
+  .fairy .wing{
+    position:absolute; width:26px; height:16px; background:rgba(255,255,255,.65);
+    border-radius:50%;
+  }
+  .fairy .wing.l{transform:rotate(-18deg); left:-10px;}
+  .fairy .wing.r{transform:rotate(18deg); left:10px;}
+  .fairy .body{
+    position:absolute; width:14px; height:14px; left:6px; top:1px;
+    background:var(--sparkle); border-radius:50%;
+    box-shadow:0 0 12px 4px rgba(255,247,228,.8);
+  }
+  @keyframes fly{
+    0%{ left:-40px; top:60%; }
+    45%{ left:50%; top:15%; }
+    100%{ left:calc(100% + 40px); top:60%; }
+  }
+  .sparkle{
+    position:absolute; width:10px; height:10px; opacity:0;
+    background:var(--sparkle);
+    clip-path:polygon(50% 0%,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0% 50%,40% 40%);
+    animation:sparkle-trail 3.2s ease-in-out infinite;
+  }
+  .sparkle:nth-child(2){animation-delay:.05s;}
+  .sparkle:nth-child(3){animation-delay:.11s;}
+  .sparkle:nth-child(4){animation-delay:.17s;}
+  .sparkle:nth-child(5){animation-delay:.23s;}
+  @keyframes sparkle-trail{
+    0%{ opacity:0; transform:translate(-40px,60px) scale(.4); }
+    10%{ opacity:.9; }
+    45%{ transform:translate(calc(50vw - 45px), 15px) scale(1.1); opacity:.9;}
+    50%{ opacity:0; }
+    100%{ opacity:0; }
+  }
+
+  .coin{
+    position:absolute; left:50%; bottom:6px; transform:translateX(-50%);
+    width:96px; height:96px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--sparkle), var(--coin) 70%);
+    border:6px solid var(--coin-deep);
+    box-shadow:0 0 30px 6px rgba(242,185,76,.45);
+    animation:coin-pop 3.2s ease-in-out infinite;
+  }
+  .coin::after{
+    content:"";
+    position:absolute; inset:14px; border-radius:50%;
+    border:3px solid rgba(185,131,44,.55);
+  }
+  @keyframes coin-pop{
+    0%,55%{ transform:translateX(-50%) scale(.001); opacity:0; }
+    62%{ transform:translateX(-50%) scale(1.15); opacity:1; }
+    72%{ transform:translateX(-50%) scale(1); opacity:1; }
+    95%{ transform:translateX(-50%) scale(1); opacity:1; }
+    100%{ transform:translateX(-50%) scale(.001); opacity:0; }
+  }
+
+  h1{ font-size:clamp(28px,5vw,46px); margin:0 0 8px; letter-spacing:-0.01em; }
+  .tag{ color:var(--ink-muted); font-size:18px; margin:0 0 28px; }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+    padding:8px 16px; border-radius:999px; font-size:14px; color:var(--ink-muted);
+  }
+
+  main{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:24px; }
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px; margin:36px 0;
+  }
+  .card{
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
+    border-radius:20px; padding:22px;
+  }
+  .card h3{ margin:0 0 8px; font-size:17px; }
+  .card p{ margin:0; color:var(--ink-muted); font-size:14.5px; line-height:1.5; }
+
+  .tier-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:36px 0; }
+  @media (max-width:640px){ .tier-wrap{grid-template-columns:1fr;} }
+  .tier{
+    border-radius:22px; padding:26px; border:1px solid rgba(255,255,255,.12);
+  }
+  .tier.free{ background:rgba(255,255,255,.04); }
+  .tier.pro{
+    background:linear-gradient(160deg, rgba(242,185,76,.16), rgba(255,255,255,.04));
+    border-color:rgba(242,185,76,.4);
+  }
+  .tier h3{ margin-top:0; }
+  .tier .price{ font-size:28px; font-weight:700; color:var(--coin); margin:4px 0 14px; }
+  .tier ul{ margin:0; padding-left:20px; color:var(--ink-muted); line-height:1.7; }
+
+  footer{
+    position:relative; z-index:1; text-align:center; padding:40px 24px 60px;
+    color:var(--ink-muted); font-size:13.5px;
+  }
+  footer a{ margin:0 8px; }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <header>
+    <div class="badge">Moonlit, offline, no ads</div>
+    <div class="stage">
+      <span class="sparkle" style="top:60%"></span>
+      <span class="sparkle" style="top:58%"></span>
+      <span class="sparkle" style="top:56%"></span>
+      <span class="sparkle" style="top:54%"></span>
+      <span class="sparkle" style="top:52%"></span>
+      <div class="fairy">
+        <div class="wing l"></div>
+        <div class="wing r"></div>
+        <div class="body"></div>
+      </div>
+      <div class="coin"></div>
+    </div>
+    <h1>Sprinkle</h1>
+    <p class="tag">The tooth fairy tracker for parents.</p>
+  </header>
+
+  <main>
+    <div class="grid">
+      <div class="card">
+        <h3>Log in seconds</h3>
+        <p>Pick the tooth from a simple mouth diagram, add the date, an optional photo, and an amount.</p>
+      </div>
+      <div class="card">
+        <h3>Going-rate suggestion</h3>
+        <p>Sprinkle proposes a reasonable amount based on a rough national-average benchmark — always editable.</p>
+      </div>
+      <div class="card">
+        <h3>Never forget tonight</h3>
+        <p>A local reminder is scheduled for that evening the moment you log a tooth. No push, no server.</p>
+      </div>
+      <div class="card">
+        <h3>The reveal</h3>
+        <p>A sparkling fairy flies in and the tooth flips into a gold coin — show it to your kid the next morning.</p>
+      </div>
+    </div>
+
+    <div class="tier-wrap">
+      <div class="tier free">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul>
+          <li>One kid profile</li>
+          <li>Full tooth log with photos</li>
+          <li>Going-rate benchmark</li>
+          <li>Evening reminder</li>
+          <li>Fairy-reveal animation</li>
+        </ul>
+      </div>
+      <div class="tier pro">
+        <h3>Sprinkle Pro</h3>
+        <div class="price">$2.99/mo</div>
+        <ul>
+          <li>Unlimited kid profiles</li>
+          <li>Smile-map timeline</li>
+          <li>Per-kid payout history &amp; total</li>
+          <li>Everything in Free</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Sprinkle works entirely offline — your data never leaves your device.</p>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+  </footer>
+</body>
+</html>

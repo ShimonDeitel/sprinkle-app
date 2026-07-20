@@ -1,0 +1,54 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B1F5C"/>
+      <stop offset="100%" stop-color="#171233"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="100%" stop-color="#F2B94C"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+
+  <!-- distant stars -->
+  <g fill="#F7F3FF" opacity="0.55">
+    <circle cx="150" cy="190" r="6"/>
+    <circle cx="860" cy="150" r="5"/>
+    <circle cx="900" cy="420" r="4"/>
+    <circle cx="120" cy="520" r="4"/>
+    <circle cx="200" cy="860" r="5"/>
+    <circle cx="880" cy="840" r="6"/>
+  </g>
+
+  <!-- sparkle trail arcing behind the coin -->
+  <g fill="#F7F3FF">
+    <circle cx="270" cy="330" r="9" opacity="0.9"/>
+    <circle cx="330" cy="270" r="13" opacity="0.85"/>
+    <circle cx="410" cy="230" r="17" opacity="0.8"/>
+  </g>
+
+  <!-- four-point sparkle glyphs -->
+  <g fill="#FFFFFF">
+    <path d="M 730 190 L 748 240 L 798 258 L 748 276 L 730 326 L 712 276 L 662 258 L 712 240 Z" opacity="0.9"/>
+    <path d="M 210 690 L 222 722 L 254 734 L 222 746 L 210 778 L 198 746 L 166 734 L 198 722 Z" opacity="0.75"/>
+  </g>
+
+  <!-- the golden coin (tooth-turned-coin reveal), centered, filling most of the tile -->
+  <circle cx="512" cy="560" r="300" fill="url(#coin)" stroke="#B9832C" stroke-width="14"/>
+  <circle cx="512" cy="560" r="248" fill="none" stroke="#B9832C" stroke-width="10" opacity="0.55"/>
+
+  <!-- tooth emblem embossed on the coin -->
+  <path d="M 512 452
+           C 456 452 424 480 412 522
+           C 402 558 412 606 430 654
+           C 442 686 456 706 470 706
+           C 484 706 486 668 500 640
+           C 506 628 518 628 524 640
+           C 538 668 540 706 554 706
+           C 568 706 582 686 594 654
+           C 612 606 622 558 612 522
+           C 600 480 568 452 512 452 Z"
+        fill="#FFF7E4" stroke="#B9832C" stroke-width="8"/>
+</svg>

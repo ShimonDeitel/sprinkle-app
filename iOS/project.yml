@@ -1,0 +1,62 @@
+name: Sprinkle
+options:
+  bundleIdPrefix: com.shimondeitel
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "W7Q885Q59C"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+targets:
+  Sprinkle:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sprinkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.sprinkle
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Sprinkle/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sprinkle/Sprinkle.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+  SprinkleTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SprinkleTests
+      - path: Sprinkle.storekit
+    dependencies:
+      - target: Sprinkle
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.sprinkle.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Sprinkle:
+    build:
+      targets:
+        Sprinkle: all
+        SprinkleTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Sprinkle.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: Sprinkle.storekit
+      targets:
+        - SprinkleTests
+    archive:
+      config: Release
