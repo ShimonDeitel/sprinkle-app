@@ -51,8 +51,14 @@ struct SettingsView: View {
                 }
 
                 Section("Legal") {
-                    Link("Privacy Policy", destination: URL(string: "https://rex-del.github.io/sprinkle/privacy.html")!)
-                    Link("Terms of Use", destination: URL(string: "https://rex-del.github.io/sprinkle/terms.html")!)
+                    Link("Privacy Policy", destination: URL(string: "https://shimondeitel.github.io/sprinkle-app/privacy.html")!)
+                    Link("Terms of Use", destination: URL(string: "https://shimondeitel.github.io/sprinkle-app/terms.html")!)
+                }
+
+                Section("More Apps") {
+                    ForEach(MoreApps.others(than: "Sprinkle - Tooth Fairy Tracker")) { app in
+                        Link(app.name, destination: app.url)
+                    }
                 }
 
                 Section {
