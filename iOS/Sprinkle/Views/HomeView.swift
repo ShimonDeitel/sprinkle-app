@@ -25,10 +25,6 @@ struct HomeView: View {
                     onNeedsPro: { showPaywall = true }
                 )
 
-                if AdsManager.adsEnabled(isPro: store.isPro) {
-                    HouseBannerView()
-                }
-
                 if let kid = selectedKid {
                     Button {
                         Haptics.tap()
